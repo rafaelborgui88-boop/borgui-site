@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Borgui Construções · Sua casa, do projeto à entrega</title>
+<meta name="description" content="Construímos casas e fazemos reformas em Pelotas/RS. E você acompanha cada etapa da sua obra pelo celular.">
+<meta property="og:title" content="Borgui Construções · Sua casa, do projeto à entrega">
+<meta property="og:description" content="Casas do zero e reformas em Pelotas. Acompanhe sua obra pelo celular: cronograma, fotos, diário e financeiro.">
+<meta property="og:image" content="/img/og.jpg"><meta property="og:type" content="website">
+<meta name="theme-color" content="#eb6319">
+<link rel="icon" type="image/png" href="/img/logo.png"><link rel="apple-touch-icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/capa.webp">
+<style>
+:root{--or:#eb6319;--or2:#f39a4f;--soft:#fdeee4;--cream:#f6f0e9;--ink:#2b2420;--mut:#7a6a5e;--line:#ecdccd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#1d1612;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.app{max-width:560px;margin:0 auto;background:var(--cream);position:relative;box-shadow:0 0 80px rgba(0,0,0,.35)}
+.pad{padding:0 24px}
+.tag{display:inline-block;background:var(--or);color:#fff;font-weight:500;font-size:12px;letter-spacing:.14em;padding:6px 15px;border-radius:30px}
+h2{font-size:clamp(30px,8.4vw,42px);line-height:1.08;margin:14px 0 12px;font-weight:800;letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--or)}
+.lead{font-size:16.5px;line-height:1.6;color:#5b4c42;margin:0}
+section{position:relative}
+.sec{padding-top:84px;padding-bottom:30px}
+/* revelar */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+.wd{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.in .wd{opacity:1;transform:none}
+/* abertura */
+#sp{position:fixed;inset:0;z-index:50;background:var(--or);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .7s,visibility .7s;cursor:pointer}
+#sp.out{opacity:0;visibility:hidden}
+#sp svg{width:min(62vw,280px);height:auto}
+#sp path{fill:transparent}
+#sp .o{fill:transparent;stroke:#fbf1e2;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.5s ease forwards}
+#sp .tx .o{animation:dr .9s .9s ease forwards}
+#sp .fp{fill:#fbf1e2;opacity:0;animation:fi .6s 1.4s ease forwards}
+#sp .fp.t{animation-delay:1.7s}
+#sp .fr{color:#fff;font-size:13px;letter-spacing:.22em;font-weight:500;text-align:center;line-height:1.7;padding:0 20px}
+#sp .fr i{font-style:normal;opacity:0;display:inline-block;transform:translateY(6px);animation:lt .5s forwards}
+#sp .fr .ln2{display:block;width:0;height:2px;background:rgba(255,255,255,.7);margin:10px auto 0;animation:lw 1.2s 2.4s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}@keyframes lt{to{opacity:1;transform:none}}@keyframes lw{to{width:60%}}
+/* capa */
+.hero{height:100svh;min-height:560px;position:relative;overflow:hidden;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:scale(1.1);transition:transform 6s cubic-bezier(.2,.7,.2,1)}
+.hero.in>img{transform:scale(1)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,60,.55) 0%,rgba(10,30,60,.18) 30%,rgba(0,0,0,0) 42%,rgba(0,0,0,0) 74%,rgba(30,14,4,.55) 100%)}
+.hero .ct{position:absolute;left:24px;right:24px;top:max(8svh,44px);z-index:2}
+.hero h1{font-size:clamp(38px,10.6vw,54px);line-height:1.03;margin:0;font-weight:800;letter-spacing:-.015em;text-shadow:0 4px 24px rgba(0,20,50,.35)}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(6px);transition:opacity .45s,transform .5s,filter .5s}
+.hero.in h1 .ch{opacity:1;transform:none;filter:none}
+.hero p{font-size:17.5px;margin:12px 0 0;opacity:0;transition:opacity .8s 1.6s;text-shadow:0 2px 14px rgba(0,20,50,.4)}
+.hero.in p{opacity:.97}
+.chips{position:absolute;left:24px;right:24px;bottom:78px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;opacity:0;transition:opacity .8s 1.9s}
+.hero.in .chips{opacity:1}
+.chips span{border:1.5px solid rgba(255,255,255,.8);background:rgba(0,0,0,.18);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:30px;padding:7px 15px;font-size:13px;font-weight:500}
+.desce{position:absolute;left:50%;bottom:20px;z-index:3;width:26px;height:42px;border:2px solid rgba(255,255,255,.8);border-radius:14px;transform:translateX(-50%)}
+.desce:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.6s infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+/* timelapse */
+.tl{height:600vh;background:#111}
+.tl .st{position:sticky;top:0;height:100svh;overflow:hidden}
+.tl .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:brightness(.8) saturate(1.1)}
+.tl .stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,66.6svh);aspect-ratio:2/3;box-shadow:0 0 60px rgba(0,0,0,.35)}
+.tl .ly{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:opacity,clip-path}
+.tl .top{position:absolute;left:0;right:0;top:0;padding:24px 24px 60px;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0));color:#fff;z-index:5}
+.tl .top .tag{background:rgba(235,99,25,.95)}
+.tl .top h3{margin:12px 0 0;font-size:clamp(24px,6.6vw,32px);line-height:1.12;font-weight:800}
+.tl .bot{position:absolute;left:16px;right:16px;bottom:22px;z-index:5;background:rgba(20,14,10,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:16px 18px;color:#fff}
+.tl .row{display:flex;justify-content:space-between;align-items:baseline}
+.tl .eta{font-weight:700;font-size:19px}
+.tl .pc{font-weight:800;font-size:30px;color:#ffb27a;font-variant-numeric:tabular-nums}
+.tl .bar{height:7px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden}
+.tl .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),#ffb27a);border-radius:9px}
+.tl .dots{display:flex;justify-content:space-between;margin-top:9px;font-size:10.5px;opacity:.75}
+.tl .dots b{font-weight:500}.tl .dots b.on{color:#ffb27a;opacity:1}
+.tl .hint{position:absolute;left:0;right:0;top:46%;text-align:center;color:#fff;font-size:14px;z-index:5;transition:opacity .4s;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+/* números */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px 0 22px}
+.num{background:#fff;border-radius:20px;padding:20px 8px;text-align:center}
+.num b{display:block;font-size:clamp(26px,7.4vw,34px);color:var(--or);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.num span{display:block;margin-top:8px;font-size:12px;color:var(--mut);line-height:1.35}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph{border-radius:20px;overflow:hidden;position:relative;background:#ddd}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph i{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-style:normal;font-size:11.5px;padding:5px 11px;border-radius:20px}
+.par img{transform:scale(1.15);will-change:transform}
+.q{background:var(--ink);color:#fff;border-radius:22px;padding:24px;font-size:16.5px;line-height:1.55;margin-top:18px}
+.q b{color:#ffb27a}
+.qs-txt p{font-size:16.2px;line-height:1.65;color:#5b4c42;margin:0 0 14px}
+.qs-txt b.bg{color:var(--or);font-weight:800}
+.cards3{position:relative;margin:26px 0 22px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
+.num small{display:block;margin-top:8px;font-size:12px;color:var(--mut);line-height:1.35}
+.rafa{position:absolute;right:-8px;bottom:100%;width:150px;margin-bottom:-14px;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(60,30,10,.25))}
+.cards3.cr .nums{margin-top:150px}
+.duo .ph{aspect-ratio:9/14}
+/* passos */
+.steps{position:relative;margin-top:30px;padding-left:58px}
+.steps .ln{position:absolute;left:22px;top:6px;bottom:30px;width:3px;background:var(--line);border-radius:3px}
+.steps .ln i{display:block;width:100%;height:0;background:var(--or);border-radius:3px}
+.ps{position:relative;background:#fff;border-radius:20px;padding:17px 18px;margin-bottom:14px}
+.ps .n{position:absolute;left:-58px;top:12px;width:46px;height:46px;border-radius:50%;background:var(--cream);border:3px solid var(--line);color:var(--mut);font-weight:800;font-size:18px;display:grid;place-items:center;transition:all .5s}
+.ps.in .n{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 0 0 6px rgba(235,99,25,.15)}
+.ps h3{margin:0;font-size:17px}
+.ps p{margin:5px 0 0;font-size:14.2px;line-height:1.5;color:#5b4c42}
+/* portal */
+.pt{padding:16px 20px 40px;display:flex;flex-direction:column;align-items:center}
+.pt .cap{text-align:center;min-height:116px;margin-bottom:10px;position:relative;width:100%}
+.pt .cap div{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.pt .cap div.on{opacity:1;transform:none}
+.pt .cap h3{margin:10px 0 4px;font-size:clamp(23px,6.6vw,30px);font-weight:800;line-height:1.1}
+.pt .cap p{margin:0;font-size:14.5px;color:#5b4c42;line-height:1.45}
+.fone{position:relative;height:min(66svh,600px);aspect-ratio:824/1732;filter:drop-shadow(0 22px 34px rgba(80,40,10,.3));animation:fl 6s ease-in-out infinite;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.fone .scr{position:absolute;left:2.43%;right:2.43%;top:4.5%;bottom:1.16%;overflow:hidden;border-radius:0 0 9% 9%/0 0 4.3% 4.3%;background:#f4f1ed}
+.fone .scr img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .6s}
+.fone .scr img.on{opacity:1}
+.fone .mo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fone .tap{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(235,99,25,.35);border:2px solid rgba(255,255,255,.9);opacity:0;pointer-events:none;z-index:3}
+.fone .tap.go{animation:tp .9s ease}
+@keyframes tp{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.pips{display:flex;gap:7px;margin-top:18px}
+.pips i{width:8px;height:8px;border-radius:9px;background:var(--line);transition:all .4s}
+.pips i.on{width:26px;background:var(--or)}
+.ver{font-size:12.5px;color:var(--mut);margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 22px;border-radius:18px}
+.btn.or{background:var(--or)}
+.btn.br{background:#fff;color:#c2410c}
+.btn svg{width:20px;height:20px}
+/* segurança */
+.cards{display:grid;gap:12px;margin-top:26px}
+.cd{background:#fff;border-radius:20px;padding:20px 20px 20px 22px;border-left:6px solid var(--or)}
+.cd h3{margin:0 0 5px;font-size:17px}
+.cd p{margin:0;font-size:14.5px;line-height:1.55;color:#5b4c42}
+.alert{background:#fff6f0;border:1.5px solid #f5c9ad;border-left:6px solid #c2410c}
+/* galeria empilhada */
+.gal{padding:0 18px 30px}
+.gc{position:sticky;height:68svh;border-radius:26px;overflow:hidden;margin-bottom:22svh;box-shadow:0 -10px 40px rgba(0,0,0,.25);background:#ccc}
+.gc img{width:100%;height:100%;object-fit:cover}
+.gc span{position:absolute;left:0;right:0;top:0;padding:20px 20px 60px;background:linear-gradient(0deg,rgba(0,0,0,0),rgba(0,0,0,.65));color:#fff;font-weight:700;font-size:21px}
+.gc:last-child{margin-bottom:0}
+/* em andamento */
+.and{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 24px 18px;scrollbar-width:none}
+.and::-webkit-scrollbar{display:none}
+.and figure{flex:0 0 72%;margin:0;scroll-snap-align:center;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:3/4;background:#ccc}
+.and img{width:100%;height:100%;object-fit:cover}
+.and figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.7));color:#fff;font-weight:600;font-size:15px}
+.arr{font-size:13px;color:var(--mut);padding:0 24px}
+/* depoimentos */
+.dep{display:grid;gap:14px;margin-top:24px}
+.dp{background:#fff;border-radius:22px;padding:22px 20px 18px;position:relative}
+.dp:before{content:"\201C";position:absolute;right:18px;top:-6px;font-size:84px;line-height:1;color:var(--soft);font-weight:800}
+.dp p{margin:0 0 16px;font-size:15.5px;line-height:1.6;position:relative}
+.dp .who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.dp .who img,.dp .who .ini{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--or);object-fit:cover;flex:none}
+.dp .who .ini{display:grid;place-items:center;background:var(--soft);color:var(--or);font-weight:800;font-size:20px}
+.dp .who b{display:block;font-size:15.5px}
+.dp .who span{font-size:13px;color:var(--mut)}
+.stars{color:#f5a524;font-size:14px;letter-spacing:2px;margin-bottom:8px}
+/* arquitetos */
+.arq{background:var(--ink);color:#fff;margin:40px 0 0;padding:70px 24px 60px;border-radius:34px 34px 0 0}
+.arq h2 em{color:#ffb27a}
+.arq .lead{color:#d9cbbf}
+.li{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:12px}
+.li li{display:flex;gap:12px;font-size:15.5px;line-height:1.45}
+.li li:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:1px}
+/* contato */
+.cta{background:linear-gradient(160deg,var(--or),var(--or2));color:#fff;padding:70px 24px 40px;text-align:center}
+.cta img{width:96px;height:96px;border-radius:50%;margin:0 auto 20px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.cta h2{color:#fff}
+.cta p{font-size:16.5px;opacity:.95;margin:0 0 26px;line-height:1.5}
+.cta .bts{display:grid;gap:12px;justify-items:center}
+.cta .btn{width:100%;max-width:340px;justify-content:center}
+.cta .btn.ln{background:transparent;border:2px solid #fff;color:#fff}
+.foot{font-size:12px;opacity:.8;margin-top:34px;line-height:1.6}
+@media(max-height:700px){.tl .bot{padding:10px 14px;bottom:12px}.tl .dots{display:none}.tl .top{padding-top:16px}.tl .top h3{font-size:22px}.tl .pc{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv,.wd{opacity:1;transform:none}#sp{display:none}}
+</style></head><body>
+<div id="sp" aria-hidden="true"><svg viewBox="150 160 780 760"><path class="fp" fill-rule="evenodd" d="M514 476L514 572L525 575L588 580L588 494L586 492ZM557 494L578 498L580 500L579 572L556 569ZM523 486L547 491L549 494L549 563L547 568L527 567L522 565ZM418 471L287 498L286 622L406 619L419 617ZM324 581L325 612L296 614L295 585L297 583ZM365 576L366 611L334 613L332 609L332 581L334 579ZM409 572L411 574L411 609L399 611L375 611L374 576ZM323 498L325 512L325 572L322 574L296 576L295 504ZM365 490L366 567L364 569L334 572L332 570L332 497L335 495ZM409 481L411 500L411 563L407 565L375 567L374 489L380 486ZM721 361L721 434L788 458L788 390ZM759 387L763 387L780 395L780 446L775 446L757 438ZM729 374L735 375L750 382L749 436L730 430L727 425ZM366 315L307 336L307 413L351 404L366 399ZM333 336L334 399L316 403L315 342L325 337ZM358 326L359 393L356 395L342 397L341 333L345 330ZM193 411L194 413L240 425L241 633L189 634L189 641L897 640L896 634L876 633L876 512L887 511L902 513L904 509L832 446L832 393L866 386L866 370L685 270L672 272L591 298L576 301L463 249L326 191ZM833 547L841 549L845 552L844 597L832 595ZM717 499L753 507L762 511L761 634L739 633L739 531L732 530L731 633L715 633ZM833 498L842 499L869 507L868 634L832 633L832 604L853 604L852 545L832 538ZM832 459L835 458L872 490L881 499L881 501L877 502L834 490L832 488ZM469 429L614 467L620 470L620 634L468 633ZM207 404L326 207L329 207L460 363L471 364L630 416L634 416L636 414L636 409L587 363L622 401L621 404L579 392L464 354L359 229L348 213L353 212L422 241L560 303L560 305L554 309L528 316L527 321L532 324L682 278L854 372L859 376L859 378L849 382L835 383L682 305L564 340L564 342L568 347L668 317L681 315L824 386L825 633L770 633L770 512L773 510L808 505L813 502L813 498L710 467L710 474L781 495L787 497L788 500L784 502L765 504L709 489L708 633L680 633L681 343L679 337L673 337L672 634L629 633L628 463L469 420L467 418L468 384L466 377L460 377L459 420L282 459L283 467L459 428L461 632L459 634L250 634L248 410L242 417L209 409Z"/><path class="fp t" fill-rule="evenodd" d="M781 848L781 897L814 897L813 889L791 888L792 877L810 877L811 871L810 868L792 868L791 858L813 857L813 848ZM577 848L577 885L581 893L594 899L601 899L611 896L617 890L619 884L619 848L610 848L609 884L605 889L599 891L591 889L586 883L586 848ZM518 848L518 897L526 897L526 883L529 881L537 883L544 897L555 897L546 882L555 870L555 860L553 855L547 850L540 848ZM526 858L528 856L539 856L543 858L546 863L545 870L540 874L528 874L526 872ZM457 848L457 857L471 857L473 859L473 897L480 898L482 897L482 859L484 857L498 857L498 848ZM340 848L340 897L349 897L349 870L352 869L373 896L376 898L381 898L383 849L374 848L374 878L371 879L347 848ZM847 847L838 853L836 857L836 866L842 873L859 879L862 883L862 887L858 891L849 891L845 888L843 883L834 884L837 893L844 898L862 898L869 893L871 889L871 880L864 872L849 867L845 863L845 858L849 855L856 855L862 862L871 861L871 858L868 852L862 848ZM728 847L718 851L710 860L708 866L708 880L711 888L718 895L729 899L737 899L748 895L756 886L759 875L758 865L754 857L748 851L739 847ZM730 856L736 856L744 860L749 870L747 882L741 888L735 890L725 888L719 882L717 875L719 864L725 858ZM672 847L657 848L650 852L643 862L641 871L642 881L646 889L652 895L661 898L662 905L667 907L665 911L660 911L659 914L663 916L670 915L674 910L673 905L669 903L668 900L681 895L689 885L680 881L673 889L662 890L658 888L652 880L651 869L654 862L662 856L671 856L680 864L688 861L687 857L680 850ZM418 847L408 853L406 865L412 873L429 879L433 883L433 886L428 891L418 890L414 883L405 884L405 888L407 892L415 898L428 899L436 896L442 888L442 881L433 871L418 866L415 863L415 859L419 855L427 855L432 862L442 861L436 850L429 847ZM285 848L278 852L270 863L270 883L274 890L283 897L290 899L305 897L315 889L319 880L319 865L317 860L308 850L303 848ZM297 856L304 859L310 870L308 882L302 888L297 890L286 888L279 879L279 867L281 863L288 857ZM219 848L213 851L205 860L203 866L204 883L207 889L217 897L224 899L239 897L247 891L250 885L241 882L232 890L221 889L214 882L213 867L216 861L223 856L235 857L241 864L244 864L250 860L245 853L237 848ZM746 831L741 829L738 833L735 833L731 830L726 830L722 834L721 840L726 841L728 839L732 839L734 841L740 841L745 836ZM847 687L847 810L871 810L871 687ZM716 687L716 771L720 785L727 796L738 805L756 811L784 810L793 807L804 800L813 789L818 774L819 688L794 688L793 774L787 784L779 789L760 790L749 785L744 779L741 771L740 687ZM462 687L462 810L487 810L488 768L505 768L530 810L556 810L531 767L532 763L545 754L553 738L553 717L546 702L537 694L521 688ZM487 710L511 709L523 713L528 719L530 725L530 731L527 739L521 745L515 747L488 747ZM203 687L203 810L267 809L285 801L293 792L296 783L296 769L294 762L287 752L278 747L278 745L288 735L291 725L290 710L285 700L279 694L264 688ZM227 758L261 757L268 760L273 768L272 781L266 787L261 789L228 789ZM227 707L249 706L260 709L267 718L266 730L260 736L254 738L228 738ZM621 686L610 689L598 695L587 705L580 715L574 730L572 744L574 767L576 774L586 791L602 804L623 811L647 811L667 804L684 788L693 769L695 744L635 744L635 763L669 763L670 767L667 773L657 784L643 790L628 790L613 784L605 776L600 767L597 751L600 729L605 720L612 713L630 706L643 707L657 714L665 725L687 715L682 706L673 697L661 690L639 685ZM364 686L351 690L340 696L329 706L321 718L317 728L314 745L317 769L324 784L330 792L338 799L352 807L366 811L390 811L399 809L418 799L431 785L437 773L441 756L439 731L430 711L412 694L391 686ZM371 707L387 708L399 713L407 720L415 737L416 753L411 771L402 782L387 789L368 789L356 784L345 772L340 759L339 744L341 734L346 723L356 713Z"/><g class="hs"><path d="M514 476L514 572L525 575L588 580L588 494L586 492Z"/><path d="M557 494L578 498L580 500L579 572L556 569Z"/><path d="M523 486L547 491L549 494L549 563L547 568L527 567L522 565Z"/><path d="M418 471L287 498L286 622L406 619L419 617Z"/><path d="M324 581L325 612L296 614L295 585L297 583Z"/><path d="M365 576L366 611L334 613L332 609L332 581L334 579Z"/><path d="M409 572L411 574L411 609L399 611L375 611L374 576Z"/><path d="M323 498L325 512L325 572L322 574L296 576L295 504Z"/><path d="M365 490L366 567L364 569L334 572L332 570L332 497L335 495Z"/><path d="M409 481L411 500L411 563L407 565L375 567L374 489L380 486Z"/><path d="M721 361L721 434L788 458L788 390Z"/><path d="M759 387L763 387L780 395L780 446L775 446L757 438Z"/><path d="M729 374L735 375L750 382L749 436L730 430L727 425Z"/><path d="M366 315L307 336L307 413L351 404L366 399Z"/><path d="M333 336L334 399L316 403L315 342L325 337Z"/><path d="M358 326L359 393L356 395L342 397L341 333L345 330Z"/><path d="M193 411L194 413L240 425L241 633L189 634L189 641L897 640L896 634L876 633L876 512L887 511L902 513L904 509L832 446L832 393L866 386L866 370L685 270L672 272L591 298L576 301L463 249L326 191Z"/><path d="M833 547L841 549L845 552L844 597L832 595Z"/><path d="M717 499L753 507L762 511L761 634L739 633L739 531L732 530L731 633L715 633Z"/><path d="M833 498L842 499L869 507L868 634L832 633L832 604L853 604L852 545L832 538Z"/><path d="M832 459L835 458L872 490L881 499L881 501L877 502L834 490L832 488Z"/><path d="M469 429L614 467L620 470L620 634L468 633Z"/><path d="M207 404L326 207L329 207L460 363L471 364L630 416L634 416L636 414L636 409L587 363L622 401L621 404L579 392L464 354L359 229L348 213L353 212L422 241L560 303L560 305L554 309L528 316L527 321L532 324L682 278L854 372L859 376L859 378L849 382L835 383L682 305L564 340L564 342L568 347L668 317L681 315L824 386L825 633L770 633L770 512L773 510L808 505L813 502L813 498L710 467L710 474L781 495L787 497L788 500L784 502L765 504L709 489L708 633L680 633L681 343L679 337L673 337L672 634L629 633L628 463L469 420L467 418L468 384L466 377L460 377L459 420L282 459L283 467L459 428L461 632L459 634L250 634L248 410L242 417L209 409Z"/></g><g class="tx"><path d="M781 848L781 897L814 897L813 889L791 888L792 877L810 877L811 871L810 868L792 868L791 858L813 857L813 848Z"/><path d="M577 848L577 885L581 893L594 899L601 899L611 896L617 890L619 884L619 848L610 848L609 884L605 889L599 891L591 889L586 883L586 848Z"/><path d="M518 848L518 897L526 897L526 883L529 881L537 883L544 897L555 897L546 882L555 870L555 860L553 855L547 850L540 848Z"/><path d="M526 858L528 856L539 856L543 858L546 863L545 870L540 874L528 874L526 872Z"/><path d="M457 848L457 857L471 857L473 859L473 897L480 898L482 897L482 859L484 857L498 857L498 848Z"/><path d="M340 848L340 897L349 897L349 870L352 869L373 896L376 898L381 898L383 849L374 848L374 878L371 879L347 848Z"/><path d="M847 847L838 853L836 857L836 866L842 873L859 879L862 883L862 887L858 891L849 891L845 888L843 883L834 884L837 893L844 898L862 898L869 893L871 889L871 880L864 872L849 867L845 863L845 858L849 855L856 855L862 862L871 861L871 858L868 852L862 848Z"/><path d="M728 847L718 851L710 860L708 866L708 880L711 888L718 895L729 899L737 899L748 895L756 886L759 875L758 865L754 857L748 851L739 847Z"/><path d="M730 856L736 856L744 860L749 870L747 882L741 888L735 890L725 888L719 882L717 875L719 864L725 858Z"/><path d="M672 847L657 848L650 852L643 862L641 871L642 881L646 889L652 895L661 898L662 905L667 907L665 911L660 911L659 914L663 916L670 915L674 910L673 905L669 903L668 900L681 895L689 885L680 881L673 889L662 890L658 888L652 880L651 869L654 862L662 856L671 856L680 864L688 861L687 857L680 850Z"/><path d="M418 847L408 853L406 865L412 873L429 879L433 883L433 886L428 891L418 890L414 883L405 884L405 888L407 892L415 898L428 899L436 896L442 888L442 881L433 871L418 866L415 863L415 859L419 855L427 855L432 862L442 861L436 850L429 847Z"/><path d="M285 848L278 852L270 863L270 883L274 890L283 897L290 899L305 897L315 889L319 880L319 865L317 860L308 850L303 848Z"/><path d="M297 856L304 859L310 870L308 882L302 888L297 890L286 888L279 879L279 867L281 863L288 857Z"/><path d="M219 848L213 851L205 860L203 866L204 883L207 889L217 897L224 899L239 897L247 891L250 885L241 882L232 890L221 889L214 882L213 867L216 861L223 856L235 857L241 864L244 864L250 860L245 853L237 848Z"/><path d="M746 831L741 829L738 833L735 833L731 830L726 830L722 834L721 840L726 841L728 839L732 839L734 841L740 841L745 836Z"/><path d="M847 687L847 810L871 810L871 687Z"/><path d="M716 687L716 771L720 785L727 796L738 805L756 811L784 810L793 807L804 800L813 789L818 774L819 688L794 688L793 774L787 784L779 789L760 790L749 785L744 779L741 771L740 687Z"/><path d="M462 687L462 810L487 810L488 768L505 768L530 810L556 810L531 767L532 763L545 754L553 738L553 717L546 702L537 694L521 688Z"/><path d="M487 710L511 709L523 713L528 719L530 725L530 731L527 739L521 745L515 747L488 747Z"/><path d="M203 687L203 810L267 809L285 801L293 792L296 783L296 769L294 762L287 752L278 747L278 745L288 735L291 725L290 710L285 700L279 694L264 688Z"/><path d="M227 758L261 757L268 760L273 768L272 781L266 787L261 789L228 789Z"/><path d="M227 707L249 706L260 709L267 718L266 730L260 736L254 738L228 738Z"/><path d="M621 686L610 689L598 695L587 705L580 715L574 730L572 744L574 767L576 774L586 791L602 804L623 811L647 811L667 804L684 788L693 769L695 744L635 744L635 763L669 763L670 767L667 773L657 784L643 790L628 790L613 784L605 776L600 767L597 751L600 729L605 720L612 713L630 706L643 707L657 714L665 725L687 715L682 706L673 697L661 690L639 685Z"/><path d="M364 686L351 690L340 696L329 706L321 718L317 728L314 745L317 769L324 784L330 792L338 799L352 807L366 811L390 811L399 809L418 799L431 785L437 773L441 756L439 731L430 711L412 694L391 686Z"/><path d="M371 707L387 708L399 713L407 720L415 737L416 753L411 771L402 782L387 789L368 789L356 784L345 772L340 759L339 744L341 734L346 723L356 713Z"/></g></svg><div class="fr"><span style="white-space:nowrap"><i style="animation-delay:0.700s">C</i><i style="animation-delay:0.745s">O</i><i style="animation-delay:0.790s">N</i><i style="animation-delay:0.835s">F</i><i style="animation-delay:0.880s">I</i><i style="animation-delay:0.925s">A</i><i style="animation-delay:0.970s">N</i><i style="animation-delay:1.015s">Ç</i><i style="animation-delay:1.060s">A</i></span> <span style="white-space:nowrap"><i style="animation-delay:1.150s">E</i></span> <span style="white-space:nowrap"><i style="animation-delay:1.240s">Q</i><i style="animation-delay:1.285s">U</i><i style="animation-delay:1.330s">A</i><i style="animation-delay:1.375s">L</i><i style="animation-delay:1.420s">I</i><i style="animation-delay:1.465s">D</i><i style="animation-delay:1.510s">A</i><i style="animation-delay:1.555s">D</i><i style="animation-delay:1.600s">E</i></span> <span style="white-space:nowrap"><i style="animation-delay:1.690s">C</i><i style="animation-delay:1.735s">E</i><i style="animation-delay:1.780s">R</i><i style="animation-delay:1.825s">T</i><i style="animation-delay:1.870s">I</i><i style="animation-delay:1.915s">F</i><i style="animation-delay:1.960s">I</i><i style="animation-delay:2.005s">C</i><i style="animation-delay:2.050s">A</i><i style="animation-delay:2.095s">D</i><i style="animation-delay:2.140s">A</i></span><span class="ln2"></span></div></div>
+<div class="app">
+
+<section class="hero" id="hero">
+<img src="/img/capa.webp" alt="Casa entregue pela Borgui Construções, com a placa da empresa no portão">
+<div class="ct">
+<h1 id="ht">Sua casa, do projeto à entrega.</h1>
+<p>E você acompanha cada etapa pelo celular.</p>
+</div>
+<div class="chips"><span>Casas do zero</span><span>Reformas</span><span>Pelotas/RS</span></div>
+<div class="desce" aria-hidden="true"></div>
+</section>
+
+<section class="tl" id="tl" aria-label="Do terreno à casa pronta">
+<div class="st">
+<img class="bg" src="/img/bg-0.webp" alt="">
+<img class="bg" id="b9" src="/img/bg-9.webp" alt="" style="opacity:0">
+<div class="stage">
+<img class="ly" src="/img/tl-0.webp" alt="Terreno vazio">
+<img class="ly" id="l-lin" src="/img/tl-linhas.webp" alt="" style="opacity:0">
+<img class="ly" id="l-est" src="/img/tl-estr.webp" alt="" style="clip-path:inset(100% 0 0 0)">
+<img class="ly" id="l-reb" src="/img/tl-reb.webp" alt="" style="opacity:0">
+<img class="ly" id="l-cas" src="/img/tl-casa.webp" alt="" style="opacity:0">
+<img class="ly" id="l-fim" src="/img/tl-9.webp" alt="Casa pronta no mesmo terreno" style="opacity:0">
+</div>
+<div class="top"><span class="tag">DO TERRENO À CASA PRONTA</span><h3>Role a tela e veja<br>a casa nascer.</h3></div>
+<div class="hint" id="hint">↓ continue rolando</div>
+<div class="bot"><div class="row"><span class="eta" id="eta">Terreno</span><span class="pc" id="pc">0%</span></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="dots" id="dots"><b>Terreno</b><b>Projeto</b><b>Estrutura</b><b>Acabamento</b><b>Pronta</b></div></div>
+</div>
+</section>
+
+<section class="sec pad">
+<span class="tag rv">QUEM SOMOS</span>
+<h2 class="rv sp">Construção é <em>coisa de família</em></h2>
+<div class="qs-txt">
+<p class="rv">Me chamo Rafael e fundei a Borgui Construções em 2018, em cima de uma base forte construída pelo meu pai. Aprendi o ofício com ele e trabalho na construção civil desde os 13 anos. Lá se vão mais de 25 anos de experiência dentro do canteiro de obras.</p>
+<p class="rv">E, para quem não sabe, <b>BORGUI</b> vem de <b class="bg">BOR</b>ges e <b class="bg">GUI</b>marães, os meus sobrenomes.</p>
+<p class="rv">A Borgui nasceu com um único propósito: entregar serviço de qualidade e sem dor de cabeça para os nossos clientes. E é isso que entregamos até hoje. 99% dos nossos serviços vêm de indicação de clientes satisfeitos, e isso prova o nosso propósito e o nosso compromisso.</p>
+</div>
+<div class="cards3" id="c3">
+<img class="rafa rv" src="/img/rafael.webp" alt="Rafael, fundador da Borgui" onerror="this.remove()" onload="document.getElementById('c3').classList.add('cr')">
+<div class="nums">
+<div class="num rv"><b data-n="2018" data-f="0">0</b><small>Borgui fundada e dezenas de obras construídas pela cidade</small></div>
+<div class="num rv d1"><b data-n="99" data-s="%">0</b><small>dos clientes chegam por indicação</small></div>
+<div class="num rv d2"><b>Dono</b><small>na obra, atuando e acompanhando de perto todos os dias</small></div>
+</div>
+</div>
+<div class="duo">
+<div class="ph par rv"><img loading="lazy" src="/img/qs-andamento.webp" alt="Casa em andamento: tijolo, pilares e laje"><i>Em andamento</i></div>
+<div class="ph par rv d1"><img loading="lazy" src="/img/qs-entregue.webp" alt="A mesma casa entregue"><i>A mesma casa, entregue</i></div>
+</div>
+<div class="q rv">Nosso maior orgulho: clientes que <b>voltam e indicam</b>, inclusive clientes queridos herdados da gestão do meu pai. É isso que quer dizer <b>confiança e qualidade certificada</b>.</div>
+</section>
+
+<section class="sec pad" id="como">
+<span class="tag rv">COMO TRABALHAMOS</span>
+<h2 class="rv sp">Tudo combinado, <em>tudo no papel</em></h2>
+<p class="lead rv">Do primeiro orçamento à entrega das chaves, cada passo tem um documento e você sabe o que vai acontecer.</p>
+<div class="steps" id="steps"><div class="ln"><i id="lnf"></i></div>
+<div class="ps rv"><span class="n">1</span><h3>Orçamento detalhado</h3><p>Preço da mão de obra, prazo de execução e previsão de início, a partir do seu projeto.</p></div>
+<div class="ps rv"><span class="n">2</span><h3>Contrato e cronograma</h3><p>Datas de cada etapa e serviço, e os pagamentos combinados de acordo com o andamento.</p></div>
+<div class="ps rv"><span class="n">3</span><h3>Lista de materiais por etapa</h3><p>Você compra direto, onde preferir, com a quantidade certa e na hora certa. Indicamos fornecedores de confiança.</p></div>
+<div class="ps rv"><span class="n">4</span><h3>Diário de obra todos os dias</h3><p>O que foi feito, o que chegou e qualquer ocorrência, registrado no mesmo dia.</p></div>
+<div class="ps rv"><span class="n">5</span><h3>Relatório a cada 15 dias</h3><p>Resumo da quinzena com serviços, avanço, fotos e o que vem a seguir.</p></div>
+<div class="ps rv"><span class="n">6</span><h3>Limpeza e entrega</h3><p>Obra limpa e conferida antes da entrega das chaves.</p></div>
+</div>
+</section>
+
+<section class="pad" style="padding-top:60px">
+<span class="tag rv">PORTAL DO CLIENTE</span>
+<h2 class="rv sp">Sua obra <em>na palma da mão</em></h2>
+<p class="lead rv">Cada cliente recebe um portal próprio. Um aplicativo que abre no seu celular para acompanhar todo o andamento da obra, tudo nos mínimos detalhes.</p>
+</section>
+<section class="pt" id="pt">
+<div class="cap" id="cap">
+<div class="on"><span class="tag">AVANÇO</span><h3>Quanto já está pronto</h3><p>E o previsto até hoje, atualizado todos os dias.</p></div>
+<div><span class="tag">CRONOGRAMA</span><h3>Etapa por etapa</h3><p>Cada serviço com as datas previstas e reais.</p></div>
+<div><span class="tag">MATERIAIS</span><h3>O que comprar e quando</h3><p>A lista de cada etapa, na quantidade certa.</p></div>
+<div><span class="tag">DIÁRIO</span><h3>O que foi feito hoje</h3><p>Fotos, ocorrências e o relatório a cada 15 dias.</p></div>
+<div><span class="tag">FINANCEIRO</span><h3>Pagamentos claros</h3><p>Contrato, pagamentos feitos e a fazer, e o aviso contra golpes.</p></div>
+</div>
+<div class="fone" id="fone" role="img" aria-label="Telas do portal do cliente passando sozinhas">
+<div class="scr" id="scr">
+<img class="on" src="/img/tela-resumo.webp" alt="">
+<img loading="lazy" src="/img/tela-cronograma.webp" alt="">
+<img loading="lazy" src="/img/tela-materiais.webp" alt="">
+<img loading="lazy" src="/img/tela-diario.webp" alt="">
+<img loading="lazy" src="/img/tela-financeiro.webp" alt="">
+</div>
+<img class="mo" src="/img/moldura.webp" alt="">
+<span class="tap" id="tap"></span>
+</div>
+<div class="pips" id="pips"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="ver">Toque no celular para ver de novo</div>
+<a class="btn or rv" style="margin-top:22px" href="https://wa.me/5553984626922?text=Ol%C3%A1%20Rafael%21%20Vi%20a%20apresenta%C3%A7%C3%A3o%20da%20Borgui%20e%20quero%20ver%20uma%20demonstra%C3%A7%C3%A3o%20do%20portal%20do%20cliente." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Pedir uma demonstração</a>
+<p class="rv" style="font-size:13px;color:var(--mut);margin:10px 0 0;text-align:center">Te mando pelo WhatsApp o acesso a uma obra de exemplo.</p>
+</section>
+
+<section class="sec pad">
+<span class="tag rv">TRANSPARÊNCIA E SEGURANÇA</span>
+<h2 class="rv sp">Seu dinheiro e seus dados <em>protegidos</em></h2>
+<div class="cards">
+<div class="cd rv"><h3>Você compra o material</h3><p>A Borgui faz a lista por etapa e você compra direto do fornecedor. Sem intermediário, sem surpresa no preço.</p></div>
+<div class="cd rv"><h3>Pagamentos ligados ao andamento</h3><p>Os vales seguem o cronograma combinado, e cada pagamento aparece no portal com data e situação.</p></div>
+<div class="cd rv"><h3>Dados da obra com código</h3><p>O portal só abre com o código da sua obra. Endereço, valores e fotos ficam protegidos e fora do Google.</p></div>
+<div class="cd alert rv"><h3>Aviso contra golpes</h3><p>A Borgui <b>nunca</b> pede dinheiro de número novo, nem Pix para conta de outra pessoa, nem muda valor ou forma de pagamento por mensagem. Qualquer pedido diferente: ligue para o Rafael antes de pagar.</p></div>
+</div>
+</section>
+
+<section class="sec" style="padding-bottom:0">
+<div class="pad" style="margin-bottom:26px"><span class="tag rv">NOSSAS OBRAS</span><h2 class="rv sp">Qualidade que <em>aparece</em></h2></div>
+<div class="gal">
+<div class="gc" style="top:calc(10svh + 0px)"><img loading="lazy" src="/img/piscina.webp" alt="Área de lazer com piscina e deck" style="object-position:50% 50%"><span>Área de lazer com piscina e deck</span></div>
+<div class="gc" style="top:calc(10svh + 8px)"><img loading="lazy" src="/img/fachada-vidro.webp" alt="Fachada com portões de vidro" style="object-position:50% 50%"><span>Fachada com portões de vidro</span></div>
+<div class="gc" style="top:calc(10svh + 16px)"><img loading="lazy" src="/img/beiral.webp" alt="Beiral em madeira e esquadrias" style="object-position:50% 50%"><span>Beiral em madeira e esquadrias</span></div>
+<div class="gc" style="top:calc(10svh + 24px)"><img loading="lazy" src="/img/fachada-branca.webp" alt="Casa entregue" style="object-position:50% 40%"><span>Casa entregue</span></div>
+<div class="gc" style="top:calc(10svh + 32px)"><img loading="lazy" src="/img/sala.webp" alt="Acabamento interno" style="object-position:50% 60%"><span>Acabamento interno</span></div>
+<div class="gc" style="top:calc(10svh + 40px)"><img loading="lazy" src="/img/banheiro-preto.webp" alt="Banheiro em porcelanato" style="object-position:50% 50%"><span>Banheiro em porcelanato</span></div>
+<div class="gc" style="top:calc(10svh + 48px)"><img loading="lazy" src="/img/banheiro-azul.webp" alt="Azulejo decorado" style="object-position:40% 50%"><span>Azulejo decorado</span></div>
+<div class="gc" style="top:calc(10svh + 56px)"><img loading="lazy" src="/img/comercial.webp" alt="Fachada comercial" style="object-position:50% 50%"><span>Fachada comercial</span></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:50px">
+<div class="pad"><span class="tag rv">OBRA EM ANDAMENTO</span><h2 class="rv sp">Do tijolo <em>ao acabamento</em></h2><p class="lead rv" style="margin-bottom:18px">Equipe própria e o dono na obra, todos os dias.</p></div>
+<div class="and">
+<figure><img loading="lazy" src="/img/and-aerea.webp" alt=""><figcaption>Alvenaria, pilares e laje</figcaption></figure>
+<figure><img loading="lazy" src="/img/and-formas.webp" alt=""><figcaption>Formas das vigas e da laje</figcaption></figure>
+<figure><img loading="lazy" src="/img/and-bomba.webp" alt=""><figcaption>Dia de concretagem</figcaption></figure>
+<figure><img loading="lazy" src="/img/and-reboco.webp" alt=""><figcaption>Reboco pronto, rumo ao acabamento</figcaption></figure>
+</div>
+<p class="arr">Deslize para o lado →</p>
+</section>
+
+<section class="sec pad" style="padding-bottom:50px">
+<span class="tag rv">PALAVRA DO CLIENTE</span>
+<h2 class="rv sp">Quem já construiu <em>com a gente</em></h2>
+<div class="dep">
+<div class="dp rv"><p>Eu tenho total confiança no trabalho do Rafael e da equipe e, com certeza, indico. Se a agenda dele estiver cheia, eu prefiro esperar o tempo que for para ter o trabalho dele, porque sempre foi muito bem feito. Nunca tive nada a reclamar. Muito pontual, cem por cento. Para mim, trabalha perfeito.</p><div class="who"><img loading="lazy" src="/img/dep-heloisa.webp" alt=""><div><b>Heloisa</b><span>Bairro Laranjal</span></div></div></div>
+<!-- DEPOIMENTOS_CLIENTES -->
+</div>
+</section>
+
+<section class="arq">
+<span class="tag rv">PARA ARQUITETOS</span>
+<h2 class="rv sp">Seu projeto <em>executado como foi desenhado</em></h2>
+<p class="lead rv">Procuramos arquitetas e arquitetos parceiros que valorizam obra bem feita e cliente bem informado.</p>
+<ul class="li">
+<li class="rv">Acesso ao portal das obras do seu projeto: acompanhe sem precisar ligar.</li>
+<li class="rv">Cronograma, diário e fotos de cada etapa, registrados no mesmo dia.</li>
+<li class="rv">Dúvida de obra resolvida com você antes de executar.</li>
+<li class="rv">Seu cliente bem atendido do começo ao fim.</li>
+</ul>
+<!-- DEPOIMENTOS_ARQUITETAS -->
+<a class="btn or rv" href="https://wa.me/5553984626922?text=Ol%C3%A1%20Rafael!%20Sou%20arquiteta(o)%20e%20vi%20a%20apresenta%C3%A7%C3%A3o%20da%20Borgui.%20Vamos%20conversar%20sobre%20parceria%3F" target="_blank" rel="noopener">Conversar sobre parceria</a>
+</section>
+
+<section class="cta">
+<img class="rv" src="/img/logo.png" alt="">
+<h2 class="rv sp">Vamos construir a sua casa?</h2>
+<p class="rv">Fale com o Rafael e peça o seu orçamento.</p>
+<div class="bts">
+<a class="btn br rv" href="https://wa.me/5553984626922?text=Ol%C3%A1%20Rafael!%20Vi%20a%20apresenta%C3%A7%C3%A3o%20da%20Borgui%20e%20quero%20conversar%20sobre%20a%20minha%20obra." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.7-1.1-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg>WhatsApp (53) 98462-6922</a>
+<a class="btn ln rv" href="https://instagram.com/borgui_construcoes" target="_blank" rel="noopener">@borgui_construcoes</a>
+</div>
+<div class="foot">Borgui Construções · Pelotas/RS<br>CNPJ 68.985.793/0001-89</div>
+</section>
+</div>
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=id=>document.getElementById(id),sp=$('sp');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+let aberto=false;const abrir=()=>{if(aberto)return;aberto=true;sp.classList.add('out');setTimeout(()=>$('hero').classList.add('in'),150)};
+if(RM){abrir()}else{sp.querySelectorAll('svg g path').forEach(p=>{p.setAttribute('class','o');p.setAttribute('pathLength','1')});setTimeout(abrir,3900);sp.addEventListener('click',abrir)}
+const h=$('ht');let k=0;h.innerHTML=h.textContent.split(' ').map(w=>'<span style="display:inline-block;white-space:nowrap">'+[...w].map(c=>`<span class="ch" style="transition-delay:${.35+(k++)*.035}s">${c}</span>`).join('')+'</span>').join(' ');
+document.querySelectorAll('h2.sp').forEach(e=>{let i=0;const f=n=>{if(n.nodeType===3){const s=document.createElement('span');s.innerHTML=n.textContent.split(/(\s+)/).map(w=>w.trim()?`<span class="wd" style="transition-delay:${(i++)*.07}s">${w}</span>`:w).join('');n.replaceWith(s)}else[...n.childNodes].forEach(f)};[...e.childNodes].forEach(f)});
+const cont=el=>{const n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now(),d=1400,base=el.dataset.f==='0'?1950:0;const st=t=>{const p=cl((t-t0)/d);el.textContent=Math.round(base+(n-base)*ease(p))+s;if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(cont);io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv,.num').forEach(e=>io.observe(e));
+/* timelapse */
+const tl=$('tl'),L={lin:$('l-lin'),est:$('l-est'),reb:$('l-reb'),cas:$('l-cas'),fim:$('l-fim')},b9=$('b9'),eta=$('eta'),pc=$('pc'),bar=$('bar'),dots=[...$('dots').children],hint=$('hint');
+const ET=[[0,'Terreno'],[.10,'Projeto'],[.28,'Paredes e lajes'],[.52,'Reboco'],[.64,'Pintura'],[.82,'Pronta!']];
+const steps=$('steps'),lnf=$('lnf'),pars=[...document.querySelectorAll('.par img')];
+let last=-1;const prog=el=>{const r=el.getBoundingClientRect(),vh=innerHeight;return cl(-r.top/(r.height-vh))};
+function tick(){
+ const p=prog(tl);
+ if(p!==last){last=p;
+  L.lin.style.opacity=cl((p-.08)/.05)*(1-cl((p-.40)/.14));
+  L.lin.style.clipPath=`inset(0 ${100-cl((p-.10)/.17)*100}% 0 0)`;
+  L.est.style.clipPath=`inset(${100-ease(cl((p-.27)/.24))*100}% 0 0 0)`;
+  L.reb.style.opacity=ease(cl((p-.51)/.12));
+  L.cas.style.opacity=ease(cl((p-.63)/.15));
+  const f=ease(cl((p-.80)/.12));L.fim.style.opacity=f;b9.style.opacity=f;
+  const pp=Math.round(cl(p/.92)*100);pc.textContent=pp+'%';bar.style.width=pp+'%';
+  let n=ET[0][1];ET.forEach(([a,b])=>{if(p>=a)n=b});eta.textContent=n;
+  const di=p<.10?0:p<.28?1:p<.52?2:p<.82?3:4;dots.forEach((d,i)=>d.classList.toggle('on',i===di));
+  hint.style.opacity=p>0.02?0:1;
+ }
+ const r=steps.getBoundingClientRect();lnf.style.height=cl((innerHeight*.6-r.top)/r.height)*100+'%';
+ pars.forEach(im=>{const b=im.parentElement.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight){const y=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform=`scale(1.15) translateY(${y*-30}px)`}});
+ requestAnimationFrame(tick)}
+if(!RM)requestAnimationFrame(tick);else{L.fim.style.opacity=1;b9.style.opacity=1}
+/* celular que passa sozinho */
+const fone=$('fone'),scr=$('scr'),tel=[...scr.children],cap=[...$('cap').children],pips=[...$('pips').children],tap=$('tap');
+let i=0,t0=0,vis=false,raf=0;const DUR=4200;
+function mostra(n){i=n;tel.forEach((t,j)=>t.classList.toggle('on',j===n));cap.forEach((c,j)=>c.classList.toggle('on',j===n));pips.forEach((c,j)=>c.classList.toggle('on',j===n));t0=performance.now();
+ if(n>0&&!RM){tap.style.left=(30+Math.random()*40)+'%';tap.style.top='92%';tap.classList.remove('go');void tap.offsetWidth;tap.classList.add('go')}}
+function anda(t){const q=cl((t-t0)/DUR),im=tel[i],box=scr.clientHeight,max=Math.max(0,im.clientHeight-box)*.55;
+ im.style.transform=`translateY(${-ease(cl((q-.18)/.7))*max}px)`;
+ if(q>=1){const nx=(i+1)%tel.length;tel[nx].style.transform='translateY(0)';mostra(nx)}
+ if(vis)raf=requestAnimationFrame(anda)}
+new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;cancelAnimationFrame(raf);if(vis&&!RM){t0=performance.now();raf=requestAnimationFrame(anda)}}),{threshold:.35}).observe(fone);
+fone.addEventListener('click',()=>{tel.forEach(t=>t.style.transform='translateY(0)');mostra(0)});
+})();
+</script>
+</body></html>
